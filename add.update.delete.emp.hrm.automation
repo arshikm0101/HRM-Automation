@@ -1,0 +1,45 @@
+import { test, expect } from '@playwright/test';
+
+test('Add, Update and Delete Employee in OrangeHRM', async ({ page }) => {
+
+  await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+
+  await page.getByRole('textbox', { name: 'Username' }).fill('Admin');
+  await page.getByRole('textbox', { name: 'Password' }).fill('admin123');
+  await page.getByRole('button', { name: 'Login' }).click();
+
+  // Add Employee
+  await page.getByRole('link', { name: 'PIM' }).click();
+  await page.getByRole('button', { name: ' Add' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).fill('Arshi');
+  await page.getByRole('textbox', { name: 'Last Name' }).click();
+  await page.getByRole('textbox', { name: 'Last Name' }).fill('KM');
+  await page.getByRole('textbox').nth(4).fill('050399');
+  await page.locator('.oxd-switch-input').click();
+  await page.getByRole('textbox').nth(5).click();
+  await page.getByRole('textbox').nth(5).fill('arshikm8989');
+  await page.locator('input[type="password"]').first().click();
+  await page.locator('input[type="password"]').first().fill('Newcomp@9090');
+  await page.locator('input[type="password"]').nth(1).click();
+  await page.locator('input[type="password"]').nth(1).fill('Newcomp@9090');
+  await page.locator('div').filter({ hasText: /^Confirm Password$/ }).first().click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('link', { name: 'PIM' }).click();
+  await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList');
+  await page.getByRole('textbox', { name: 'Type for hints...' }).first().click();
+  await page.getByRole('textbox', { name: 'Type for hints...' }).first().fill('Arshi');
+  await page.getByRole('button', { name: 'Search' }).click();
+  // await page.getByRole('button', { name: 'Edit' }).click();
+  await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/315');  
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).fill('Aksha');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('link', { name: 'PIM' }).click();
+  await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList');
+  await page.getByRole('textbox', { name: 'Type for hints...' }).first().click();
+  await page.getByRole('textbox', { name: 'Type for hints...' }).first().fill('Aksha');
+  await page.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('button', { name: 'Delete' }).first().click();
+  await page.getByRole('button', { name: ' Yes, Delete' }).click();
+});
